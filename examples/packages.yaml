@@ -1,0 +1,46 @@
+items:
+  - id: "htop"
+    title: "htop"
+    description: "Інтерактивний монітор процесів та ресурсів системи"
+    icon: "utilities-system-monitor-symbolic"
+    category: "system"
+    allow_remove: true
+
+  - id: "curl"
+    title: "curl"
+    description: "Утиліта для тестування HTTP/HTTPS-запитів із термінала"
+    icon: "network-transmit-receive-symbolic"
+    category: "network"
+    allow_remove: true
+
+  - id: "git"
+    title: "Git"
+    description: "Розподілена система контролю версій"
+    icon: "emblem-synchronizing-symbolic"
+    category: "tools"
+    allow_remove: true
+
+  - id: "vlc"
+    title: "VLC Media Player"
+    description: "Універсальний медіаплеєр для відео та аудіо"
+    icon: "multimedia-video-player-symbolic"
+    category: "media"
+    allow_remove: true
+
+  - id: "gimp"
+    title: "GIMP"
+    description: "Редактор растрової графіки"
+    icon: "applications-graphics-symbolic"
+    category: "media"
+    allow_remove: true
+
+  # Приклад Snap-пакета (використовує `snap` CLI):
+  - id: "code"
+    title: "Visual Studio Code"
+    description: "Редактор коду від Microsoft"
+    icon: "text-editor-symbolic"
+    category: "tools"
+    source: "snap"
+    channel: "latest/stable"
+    classic: true
+    allow_remove: true

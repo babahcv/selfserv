@@ -1,0 +1,16 @@
+title: "Перезапустити сервіс"
+description: "Перезапуск systemd-сервісу з підвищенням прав (pkexec)"
+category: "system"
+icon: "view-refresh-symbolic"
+elevate: true
+confirm: true
+confirm_message: "Ви впевнені, що хочете перезапустити обраний системний сервіс?"
+command: "systemctl restart {{ service }} && systemctl is-active --quiet {{ service }}"
+output: "toast"
+success_message: "Перезапущено • працює"
+error_message: "Помилка • сервіс впав"
+arguments:
+  - name: "service"
+    title: "Сервіс"
+    type: "choice"
+    choices: ["NetworkManager", "cups", "bluetooth", "ssh"]

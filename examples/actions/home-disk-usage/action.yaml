@@ -1,0 +1,7 @@
+title: "Розмір домашньої теки"
+description: "Оцінити, які теки в ~ займають найбільше місця"
+category: "files"
+icon: "user-home-symbolic"
+type: "instant"
+command: "du -sh ~/* 2>/dev/null | sort -h"
+output: "dialog"

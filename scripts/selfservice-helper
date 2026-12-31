@@ -1,0 +1,128 @@
+#!/usr/bin/python3
+"""Root-owned Polkit helper for SelfService with strict command allowlisting.
+
+This script is intended to be installed at:
+    /usr/local/libexec/selfservice-helper  (owned by root:root, mode 0755)
+
+And configured via:
+    /etc/selfservice/allowlist.json        (owned by root:root, mode 0644)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+DEFAULT_ALLOWLIST_PATH = Path("/etc/selfservice/allowlist.json")
+SAFE_SYSTEM_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+EXIT_DENIED = 126
+
+
+class AllowlistError(Exception):
+    """Raised when the allowlist file is missing, insecure, or malformed."""
+
+
+def load_allowlist(path: Path = DEFAULT_ALLOWLIST_PATH, *, check_permissions: bool = True) -> dict[str, Any]:
+    """Load and validate the root-owned JSON allowlist."""
+    if not path.exists():
+        raise AllowlistError(f"Allowlist file not found: {path}")
+
+    if check_permissions:
+        st = path.stat()
+        if st.st_uid != 0:
+            raise AllowlistError(f"Allowlist must be owned by root: {path}")
+        if st.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+            raise AllowlistError(f"Allowlist must not be group/world writable: {path}")
+
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AllowlistError(f"Failed to parse allowlist {path}: {exc}") from exc
+
+    if not isinstance(data, dict):
+        raise AllowlistError("Allowlist root must be a JSON object.")
+
+    exact = data.get("exact", [])
+    patterns = data.get("patterns", [])
+    if not isinstance(exact, list) or not isinstance(patterns, list):
+        raise AllowlistError("'exact' and 'patterns' must be JSON arrays.")
+
+    return {"exact": exact, "patterns": patterns}
+
+
+def resolve_command_path(cmd: str) -> str:
+    """Resolve a command name against the fixed system PATH if not already absolute."""
+    if not cmd:
+        return cmd
+    if os.path.isabs(cmd):
+        return cmd
+    resolved = shutil.which(cmd, path=SAFE_SYSTEM_PATH)
+    return resolved or cmd
+
+
+def is_command_allowed(argv: list[str], allowlist: dict[str, Any]) -> bool:
+    """Return True iff argv exactly matches an 'exact' entry or a 'patterns' entry."""
+    if not argv or any(not isinstance(part, str) or "\x00" in part for part in argv):
+        return False
+
+    for entry in allowlist.get("exact", []):
+        if isinstance(entry, list) and [str(x) for x in entry] == argv:
+            return True
+
+    for pattern_entry in allowlist.get("patterns", []):
+        if not isinstance(pattern_entry, list) or len(pattern_entry) != len(argv):
+            continue
+        if all(
+            isinstance(pat, str) and re.fullmatch(pat, arg) is not None
+            for pat, arg in zip(pattern_entry, argv)
+        ):
+            return True
+
+    return False
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Validate requested command against allowlist and execute without shell."""
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args:
+        print("Помилка", file=sys.stderr)
+        return EXIT_DENIED
+
+    if os.geteuid() != 0:
+        print("Помилка", file=sys.stderr)
+        return EXIT_DENIED
+
+    try:
+        allowlist = load_allowlist(DEFAULT_ALLOWLIST_PATH, check_permissions=True)
+    except AllowlistError:
+        print("Помилка", file=sys.stderr)
+        return EXIT_DENIED
+
+    resolved_argv = [resolve_command_path(args[0]), *args[1:]]
+    if not is_command_allowed(resolved_argv, allowlist):
+        print("Помилка", file=sys.stderr)
+        return EXIT_DENIED
+
+    clean_env = {
+        "PATH": SAFE_SYSTEM_PATH,
+        "LC_ALL": os.environ.get("LC_ALL", "C.UTF-8"),
+        "LANG": os.environ.get("LANG", "C.UTF-8"),
+    }
+
+    try:
+        proc = subprocess.run(resolved_argv, shell=False, env=clean_env)
+        return proc.returncode
+    except OSError:
+        print("Помилка", file=sys.stderr)
+        return 127
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

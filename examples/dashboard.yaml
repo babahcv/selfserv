@@ -1,0 +1,37 @@
+auto_refresh_sec: 0 # автооновлення дашборду в секундах (0 — вимкнено)
+
+items:
+  - id: "hostname"
+    title: "Ім'я комп'ютера"
+    icon: "computer-symbolic"
+    command: "hostname"
+    timeout_sec: 3
+  - id: "serial_number"
+    title: "Серійний номер"
+    icon: "computer-symbolic"
+    elevate: "polkit"
+    command: ["/usr/sbin/dmidecode", "-s", "system-serial-number"]
+    timeout_sec: 5
+  - id: "minion_id"
+    title: "Minion ID"
+    icon: "computer-symbolic"
+    command: "cat /etc/salt/minion_id"
+    timeout_sec: 5
+  - id: "falcon"
+    title: "Falcon Sensor"
+    icon: "security-high-symbolic"
+    service: "falcon-sensor.service"
+    show_service_name: true
+    ok_values: ["active"]
+  - id: "salt"
+    title: "Salt Minion"
+    icon: "network-server-symbolic"
+    service: "salt-minion.service"
+    show_service_name: true
+    ok_values: ["active"]
+    click_action: "service-control"
+  - id: "disk_free"
+    title: "Вільне місце на диску (/)"
+    icon: "drive-harddisk-symbolic"
+    command: "df -h / | awk 'NR==2 {print $4 \" вільно з \" $2 \" (зайнято \" $5 \")\"}'"
+    click_action: "disk-usage"

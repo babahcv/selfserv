@@ -1,0 +1,7 @@
+title: "IP-адреси"
+description: "Показати активні мережеві інтерфейси та адреси"
+category: "network"
+icon: "network-wired-symbolic"
+type: "instant"
+command: "ip -br a"
+output: "dialog"

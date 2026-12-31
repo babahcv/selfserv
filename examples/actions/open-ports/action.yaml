@@ -1,0 +1,8 @@
+title: "Відкриті порти"
+description: "Список портів, які зараз прослуховуються"
+category: "network"
+icon: "network-server-symbolic"
+type: "instant"
+command: "ss -tulpn"
+output: "dialog"
+save_to_file: true

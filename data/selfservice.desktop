@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SelfService
+Comment=Native self-service command runner for Ubuntu
+Exec=selfservice
+Icon=utilities-terminal
+Terminal=false
+Type=Application
+Categories=System;Utility;GTK;
+StartupNotify=true

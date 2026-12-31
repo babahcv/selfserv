@@ -1,0 +1,15 @@
+// Install to: /etc/polkit-1/rules.d/50-selfservice.rules
+// Permissions: sudo chown root:root /etc/polkit-1/rules.d/50-selfservice.rules
+//              sudo chmod 0644 /etc/polkit-1/rules.d/50-selfservice.rules
+//
+// Allows members of the "sudo" group (or replace with subject.user == "your_user")
+// to run /usr/local/libexec/selfservice-helper via pkexec without a password.
+// Command validation itself is enforced by selfservice-helper against /etc/selfservice/allowlist.json.
+
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" &&
+        action.lookup("program") == "/usr/local/libexec/selfservice-helper" &&
+        subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});

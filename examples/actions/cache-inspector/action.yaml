@@ -1,0 +1,23 @@
+title: "Аналіз кешу"
+description: "Перевірити розмір або вміст користувацьких кешів"
+category: "files"
+icon: "edit-clear-symbolic"
+type: "page"
+arguments:
+  - name: "target"
+    title: "Тека кешу"
+    type: "choice"
+    choices: ["thumbnails", "pip", "npm", "fontconfig"]
+    default: "thumbnails"
+buttons:
+  - id: "size"
+    title: "Показати розмір"
+    style: "suggested"
+    icon: "drive-harddisk-symbolic"
+    command: "du -sh ~/.cache/{{ target }} 2>/dev/null || echo 'Тека порожня або не існує'"
+    output: "dialog"
+  - id: "list"
+    title: "Список файлів"
+    icon: "folder-open-symbolic"
+    command: "ls -la ~/.cache/{{ target }} 2>/dev/null | head -n 40 || echo 'Тека не знайдена'"
+    output: "dialog"

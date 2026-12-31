@@ -1,0 +1,8 @@
+title: "Інформація про систему"
+description: "Показати версію ядра та дистрибутива Ubuntu"
+category: "system"
+icon: "computer-symbolic"
+type: "instant"
+command: "uname -a && lsb_release -a 2>/dev/null || cat /etc/os-release"
+output: "dialog"
+save_to_file: true

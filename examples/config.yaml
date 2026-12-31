@@ -1,0 +1,32 @@
+app:
+  title: "SelfService"
+  layout: "grid" # "grid" або "list"
+  status_duration_sec: 3 # час показу статусу на картці в секундах (0 — не ховати)
+  start_page: "home" # "home", "all", "history" або id категорії
+  window:
+    width: 1150
+    height: 800
+  grid:
+    min_columns: 2
+    max_columns: 5
+  ui:
+    show_history: true
+    show_all_actions: false
+    show_packages: true
+    show_search: true
+    show_layout_toggle: true
+    show_reload_button: true
+
+dashboard_file: "dashboard.yaml" # шлях до конфігу дашборду (відносний або абсолютний)
+packages_file: "packages.yaml" # шлях до каталогу програм (PackageKit)
+
+categories:
+  - id: "system"
+    title: "Система"
+    icon: "computer-symbolic"
+  - id: "network"
+    title: "Мережа"
+    icon: "network-wired-symbolic"
+  - id: "files"
+    title: "Файли та обслуговування"
+    icon: "folder-symbolic"

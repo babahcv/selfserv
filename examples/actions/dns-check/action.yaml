@@ -1,0 +1,23 @@
+title: "Перевірка DNS"
+description: "Резолв доменного імені через системний DNS"
+category: "network"
+icon: "network-workgroup-symbolic"
+type: "page"
+arguments:
+  - name: "domain"
+    title: "Домен"
+    type: "ascii_identifier"
+    default: "ubuntu.com"
+    required: true
+buttons:
+  - id: "getent"
+    title: "Перевірити"
+    style: "suggested"
+    icon: "system-search-symbolic"
+    command: "getent hosts {{ domain }}"
+    output: "dialog"
+  - id: "trace"
+    title: "Маршрут"
+    icon: "network-transmit-receive-symbolic"
+    command: "tracepath {{ domain }}"
+    output: "dialog"

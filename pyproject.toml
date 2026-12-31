@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selfservice"
+version = "0.1.0"
+description = "Native GTK4 + libadwaita self-service action runner for Ubuntu"
+readme = "docs/README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "PyGObject>=3.46",
+]
+
+[project.scripts]
+selfservice = "selfservice.app:main"
+
+[tool.setuptools.packages.find]
+include = ["selfservice*"]

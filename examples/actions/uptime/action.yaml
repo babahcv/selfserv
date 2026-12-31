@@ -1,0 +1,7 @@
+title: "Час роботи"
+description: "Скільки часу система працює без перезавантаження"
+category: "system"
+icon: "preferences-system-time-symbolic"
+type: "instant"
+command: "uptime -p && who -b"
+output: "dialog"

@@ -1,0 +1,10 @@
+{
+  "exact": [
+    ["/usr/sbin/dmidecode", "-s", "system-serial-number"],
+    ["/usr/sbin/ufw", "status"],
+    ["/usr/bin/systemctl", "is-active", "falcon-sensor.service"]
+  ],
+  "patterns": [
+    ["^/usr/bin/systemctl$", "^(restart|status|is-active)$", "^(NetworkManager|cups|bluetooth|ssh)$"]
+  ]
+}

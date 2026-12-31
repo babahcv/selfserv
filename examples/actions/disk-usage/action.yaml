@@ -1,0 +1,6 @@
+title: "Місце на диску"
+description: "Показати використання дискового простору (df -h)"
+category: "system"
+icon: "drive-harddisk-symbolic"
+command: "df -h"
+output: "dialog"

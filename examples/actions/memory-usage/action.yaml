@@ -1,0 +1,7 @@
+title: "Використання RAM"
+description: "Перевірити обсяг вільної та зайнятої оперативної пам'яті"
+category: "system"
+icon: "utilities-system-monitor-symbolic"
+type: "instant"
+command: "free -h"
+output: "dialog"

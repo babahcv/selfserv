@@ -1,0 +1,34 @@
+title: "Керування сервісом"
+description: "Перевірка статусу, перегляд журналу або перезапуск сервісу"
+category: "system"
+icon: "system-run-symbolic"
+type: "page"
+arguments:
+  - name: "service"
+    title: "Сервіс"
+    type: "choice"
+    choices: ["NetworkManager", "cups", "bluetooth", "salt-minion"]
+    default: "NetworkManager"
+buttons:
+  - id: "status"
+    title: "Статус"
+    icon: "dialog-information-symbolic"
+    command: "systemctl status {{ service }} --no-pager"
+    output: "dialog"
+  - id: "logs"
+    title: "Журнал"
+    icon: "utilities-terminal-symbolic"
+    command: "journalctl -u {{ service }} -n 40 --no-pager"
+    output: "dialog"
+    save_to_file: true
+  - id: "restart"
+    title: "Перезапустити"
+    icon: "view-refresh-symbolic"
+    style: "suggested"
+    elevate: true
+    confirm: true
+    confirm_message: "Перезапустити обраний сервіс?"
+    command: "systemctl restart {{ service }} && systemctl is-active --quiet {{ service }}"
+    output: "toast"
+    success_message: "Перезапущено • працює"
+    error_message: "Помилка • сервіс впав"

@@ -1,0 +1,15 @@
+polkit.addRule(function(action, subject) {
+    var keepActions = [
+        "org.freedesktop.packagekit.package-install",
+        "org.freedesktop.packagekit.package-remove",
+        "org.freedesktop.packagekit.package-reinstall",
+        "org.freedesktop.packagekit.system-update"
+    ];
+
+    if (keepActions.indexOf(action.id) !== -1 &&
+        subject.active &&
+        subject.local &&
+        subject.isInGroup("sudo")) {
+        return polkit.Result.AUTH_ADMIN_KEEP;
+    }
+});

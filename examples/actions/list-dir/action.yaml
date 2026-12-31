@@ -1,0 +1,11 @@
+title: "Вміст теки"
+description: "Показати список файлів у вибраній теці"
+category: "files"
+icon: "folder-open-symbolic"
+command: "ls -la {{ folder }}"
+output: "dialog"
+arguments:
+  - name: "folder"
+    title: "Оберіть теку"
+    type: "folder"
+    required: true
